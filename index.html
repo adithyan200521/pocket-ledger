@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5f0">
+  <title>Pocket Ledger — Expense tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Pocket Ledger home"><span class="brand-mark">p.</span><span>Pocket Ledger</span></a>
+      <span class="local-note"><span class="status-dot"></span> Your data stays on this device</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">A clearer view of your spending</p>
+      <h1>Make room for<br><span>what matters.</span></h1>
+      <p class="intro-copy">Keep track of the little things, and get a better picture of where your money goes.</p>
+    </section>
+
+    <section class="summary-grid" aria-label="Spending summary">
+      <article class="summary-card total-card">
+        <div class="card-heading"><span>Total spent</span><span class="icon-badge" aria-hidden="true">↗</span></div>
+        <p class="amount" id="total-spent">$0.00</p>
+        <p class="card-foot" id="expense-count">No expenses yet</p>
+      </article>
+      <article class="summary-card">
+        <div class="card-heading"><span>Top category</span><span class="icon-badge soft" aria-hidden="true">✳</span></div>
+        <p class="amount category-amount" id="top-category">—</p>
+        <p class="card-foot">Based on your entries</p>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="section-title"><div><p class="eyebrow">Add an entry</p><h2 id="form-title">New expense</h2></div><span class="plus-mark" aria-hidden="true">+</span></div>
+        <form id="expense-form">
+          <label for="description">What was it for?</label>
+          <input id="description" name="description" type="text" maxlength="60" placeholder="e.g. Lunch with Maya" required>
+
+          <div class="field-row">
+            <div class="field"><label for="amount">Amount</label><div class="input-wrap"><span class="currency-symbol" aria-hidden="true">$</span><input id="amount" name="amount" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" placeholder="0.00" required></div></div>
+            <div class="field"><label for="category">Category</label><select id="category" name="category"><option>Food & drink</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Health</option><option>Other</option></select></div>
+          </div>
+
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" required>
+          <button class="submit-button" type="submit">Add expense <span aria-hidden="true">↗</span></button>
+          <p class="form-hint">Your entries are saved in this browser.</p>
+        </form>
+      </section>
+
+      <section class="panel history-panel" aria-labelledby="history-title">
+        <div class="history-heading"><div><p class="eyebrow">Your activity</p><h2 id="history-title">Recent expenses</h2></div><select id="filter-category" aria-label="Filter expenses by category"><option value="all">All categories</option><option>Food & drink</option><option>Transport</option><option>Shopping</option><option>Bills</option><option>Entertainment</option><option>Health</option><option>Other</option></select></div>
+        <div id="expense-list" class="expense-list" aria-live="polite"></div>
+        <p id="empty-state" class="empty-state"><span class="empty-icon" aria-hidden="true">✳</span><strong>A fresh start.</strong><span>Your expenses will show up here once you add one.</span></p>
+      </section>
+    </section>
+    <footer><span>POCKET LEDGER</span><span>A small habit that adds up.</span></footer>
+  </main>
+</body>
+</html>
